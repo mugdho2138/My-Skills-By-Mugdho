@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Fixture: a deliberately AI-looking SaaS landing page. The scanner and the render probe must flag it (exit 1). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowPilot AI - The AI-powered platform for modern teams</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: #0b0b14; color: #e5e7eb; text-align: center; }
+  a, button, .card { transition: all 0.4s ease-in; }
+  .nav { display: flex; justify-content: space-between; padding: 18px 46px; }
+  .nav a { color: #c4b5fd; margin-left: 26px; text-decoration: none; font-size: 13px; }
+  .hero { min-height: 100vh; padding: 110px 30px; background: radial-gradient(circle at 50% 0%, #7c3aed55, transparent 60%); }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #7c3aed33; color: #c4b5fd; font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; }
+  h1 { font-size: 64px; margin: 26px 0 18px; background: linear-gradient(90deg, #a855f7, #00d4ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .sub { font-size: 19px; color: #9ca3af; max-width: 1100px; margin: 0 auto 38px; }
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 14px; background: linear-gradient(90deg, #7c3aed, #6366f1); color: #fff; box-shadow: 0 0 40px rgba(124, 58, 237, 0.6); font-size: 13px; text-decoration: none; margin: 0 6px; }
+  .btn:hover { transform: scale(1.05); }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 90px 46px; }
+  .card { padding: 38px 26px; border-radius: 28px; border: 1px solid #ffffff22; background: #ffffff0a; backdrop-filter: blur(12px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+  .card:hover { transform: translateY(-6px); }
+  .icon { width: 50px; height: 50px; border-radius: 13px; margin: 0 auto 18px; display: grid; place-items: center; background: #7c3aed33; font-size: 22px; }
+  .card h3 { font-size: 21px; margin-bottom: 10px; }
+  .card p { font-size: 15px; color: #9ca3af; line-height: 1.5; }
+  .stats { display: flex; justify-content: center; gap: 70px; padding: 50px; }
+  .stats b { display: block; font-size: 46px; color: #c4b5fd; }
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 90px 46px; }
+  .tier { padding: 34px; border-radius: 20px; border: 1px solid #ffffff22; }
+  .tier.pop { border: 2px solid #a855f7; box-shadow: 0 0 60px rgba(168, 85, 247, 0.5); }
+  .pill { font-size: 11px; border-radius: 9px; padding: 3px 9px; background: #a855f7; display: inline-block; }
+  .reveal { animation: pop 0.6s ease-in both; }
+  @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  footer { padding: 46px; font-size: 13px; color: #6b7280; }
+  @media (max-width: 700px) { .features, .pricing { grid-template-columns: 1fr; } h1 { font-size: 40px; } .stats { flex-direction: column; gap: 22px; } }
+</style>
+</head>
+<body>
+  <nav class="nav"><strong>✨ FlowPilot AI</strong><div><a href="#">Features</a><a href="#">Pricing</a><a href="#">Docs</a></div></nav>
+  <section class="hero">
+    <span class="badge">✨ New: AI-powered workflows</span>
+    <h1>Supercharge your workflow with AI</h1>
+    <p class="sub">The all-in-one, AI-powered platform that helps modern teams unlock seamless collaboration, streamline operations and elevate productivity effortlessly. Not just a tool. It's a revolution.</p>
+    <a class="btn" href="#">Get started</a> <a class="btn" href="#">Book a demo</a>
+  </section>
+  <section class="features">
+    <div class="card reveal"><div class="icon">🚀</div><h3>Lightning Fast Performance</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Experience blazing speed with our cutting-edge engine built for scale.</p></div>
+    <div class="card reveal"><div class="icon">🔒</div><h3>Enterprise-Grade Security</h3><p>Robust, bank-level security that keeps your data safe so you can focus on what really matters for your team.</p></div>
+    <div class="card reveal"><div class="icon">📊</div><h3>Powerful Analytics</h3><p>Actionable insights at your fingertips. Leverage real-time dashboards to make smarter decisions faster than ever.</p></div>
+    <div class="card reveal"><h3>Vibrant Insights</h3><p>Our platform serves as a pivotal hub for teams, ensuring seamless handoffs. Certainly! I hope this helps.</p></div>
+  </section>
+  <section class="stats">
+    <div><b>10,000+ teams</b>Trusted by 10,000+ teams</div>
+    <div><b>99.9%</b>Uptime</div>
+    <div><b>4.9/5</b>Average rating</div>
+  </section>
+  <section class="pricing">
+    <div class="tier"><h3>Starter</h3><p>$9/mo</p><a class="btn" href="#">Try it</a></div>
+    <div class="tier pop"><span class="pill">Most Popular</span><h3>Pro</h3><p>$29/mo</p><a class="btn" href="#">Start free</a></div>
+    <div class="tier"><h3>Enterprise</h3><p>Contact us</p><a class="btn" href="#">Learn more</a></div>
+  </section>
+  <footer>© 2026 FlowPilot AI. Made with ❤️ by the team. <!-- TODO: real links --> Coming soon: mobile app.</footer>
+</body>
+</html>

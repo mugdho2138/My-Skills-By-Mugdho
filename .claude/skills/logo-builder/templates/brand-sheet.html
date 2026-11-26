@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- logo-builder brand sheet. Screenshot at 1600 x 1700.
+     Replace: {{BRAND}}, {{TAGLINE}}, {{FONT_QUERY}}, {{FONT_NAME}}, {{FONT_URL}}, {{PRIMARY_SVG}} (horizontal, light),
+     {{DARK_SVG}} (horizontal, dark variant), {{STACKED_SVG}}, {{ICON_SVG}}, {{MONO_SVG}} (one-color),
+     {{SWATCHES}} (one <div class="sw"><i style="background:#HEX"></i><b>Name</b><code>#HEX</code><code>rgb(r, g, b)</code></div> per color),
+     {{CLEARSPACE_NOTE}} (e.g. "Keep clear space = height of the icon's inner mark on all sides"), {{MIN_SIZE}} (e.g. "24 px icon / 96 px full logo").
+     Inline SVGs must not set fixed width/height (CSS sizes them). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?{{FONT_QUERY}}&family=Inter:wght@400;600&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #F4F3EF; font-family: Inter, Arial, sans-serif; color: #18181B; }
+  .wrap { padding: 64px 72px; }
+  h1 { margin: 0; font-size: 44px; } .tag { margin: 6px 0 40px; font-size: 20px; color: #6B6B6B; }
+  h3 { margin: 0 0 14px; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #8A8A8A; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+  .box { border-radius: 18px; height: 300px; display: flex; align-items: center; justify-content: center; }
+  .box svg { width: 78%; height: 62%; }
+  .light { background: #fff; border: 1px solid #E2E2E2; } .dark { background: #0E0E10; }
+  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+  .trio .box { height: 260px; }
+  .sws { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
+  .sw { background: #fff; border-radius: 14px; padding: 14px; width: 220px; display: flex; flex-direction: column; gap: 4px; }
+  .sw i { display: block; height: 90px; border-radius: 10px; margin-bottom: 8px; border: 1px solid rgba(0,0,0,.08); }
+  .sw b { font-size: 16px; } .sw code { font-size: 13px; color: #555; }
+  .type { background: #fff; border-radius: 18px; padding: 28px; margin-bottom: 40px; }
+  .type .sample { font-size: 56px; margin: 6px 0 10px; } .type a { color: #555; font-size: 14px; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 16px; line-height: 1.6; }
+  .rules div { background: #fff; border-radius: 18px; padding: 24px 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>{{BRAND}}</h1><p class="tag">{{TAGLINE}}</p>
+  <h3>Primary logo</h3>
+  <div class="grid"><div class="box light">{{PRIMARY_SVG}}</div><div class="box dark">{{DARK_SVG}}</div></div>
+  <h3>Variants</h3>
+  <div class="trio"><div class="box light">{{STACKED_SVG}}</div><div class="box light">{{ICON_SVG}}</div><div class="box light">{{MONO_SVG}}</div></div>
+  <h3>Colors</h3>
+  <div class="sws">{{SWATCHES}}</div>
+  <h3>Typography</h3>
+  <div class="type"><b>{{FONT_NAME}}</b><div class="sample" style="font-family:'{{FONT_NAME}}'">{{BRAND}} Aa 123</div><a href="{{FONT_URL}}">{{FONT_URL}}</a></div>
+  <h3>Usage</h3>
+  <div class="rules">
+    <div><b>Do</b><br>{{CLEARSPACE_NOTE}}<br>Minimum size: {{MIN_SIZE}}<br>Use the dark variant on dark backgrounds<br>Use the one-color version for stamps, embroidery, single-ink print</div>
+    <div><b>Don't</b><br>Stretch, skew or rotate the logo<br>Change the colors or font<br>Add shadows, outlines or effects<br>Place on busy photos without a solid backing</div>
+  </div>
+</div>
+</body>
+</html>

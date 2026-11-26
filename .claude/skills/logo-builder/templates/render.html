@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- logo-builder render page: one logo filling the viewport, for PNG export via shot.sh.
+     Replace: {{FONT_QUERY}} (e.g. family=Sora:wght@600;700), {{BG}} (transparent or #hex), {{SVG}} (inline SVG markup). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?{{FONT_QUERY}}&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden; background: {{BG}}; }
+  .stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .stage > svg { width: 100vw; height: 100vh; display: block; }
+</style>
+</head>
+<body>
+<div class="stage">
+{{SVG}}
+</div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Fixture: slop-saas.html after an unslop pass. The scanner and the render probe must pass it (exit 0).
+     Direction: Flowpilot = job-to-invoice tool for small electrical contractors. Light (used in the van and the office by day).
+     Accent: the blue of a site-permit stamp. One rich moment: a real invoice built from a finished job. Proof = labelled slots. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowpilot: invoice the job the day you finish it</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: oklch(97.5% 0.006 250); --surface-sunken: oklch(94% 0.008 250); --surface-raised: oklch(99.2% 0.003 250);
+    --ink: oklch(24% 0.02 250); --ink-muted: oklch(45% 0.02 250); --rule: oklch(86% 0.01 250);
+    --action: oklch(46% 0.13 255); --action-ink: oklch(98% 0.005 255); --good: oklch(48% 0.12 150);
+    --r-control: 4px; --r-card: 8px;
+    --dur-fast: 120ms; --ease-out: cubic-bezier(0.2, 0.8, 0.25, 1);
+    --font: "Seravek", "Gill Sans Nova", "Gill Sans", Ubuntu, Calibri, "Trebuchet MS", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: oklch(85% 0.06 255); color: var(--ink); }
+  body { font-family: var(--font); font-size: 16px; line-height: 1.5; background: var(--surface); color: var(--ink); }
+  a { color: var(--action); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; max-width: 1120px; margin: 0 auto; }
+  header strong { font-size: 20px; }
+  header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); text-decoration: none; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding: 64px 0 96px; }
+  h1 { font-size: 44px; line-height: 1.1; font-weight: 500; max-width: 16ch; }
+  .lead { font-size: 20px; color: var(--ink-muted); margin-top: 16px; max-width: 34ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--r-control); background: var(--action); color: var(--action-ink); text-decoration: none; font-weight: 500;
+         transition: background-color var(--dur-fast) var(--ease-out); }
+  .btn:active { transform: scale(0.97); }
+  .quiet { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* The one rich moment: an invoice that comes out of a finished job */
+  .invoice { background: var(--surface-raised); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 24px; }
+  .invoice h2 { font-size: 20px; font-weight: 500; }
+  .invoice .meta { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-muted); font-size: 14px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 500; color: var(--ink-muted); }
+  td:last-child, th:last-child { text-align: right; }
+  tfoot td { border-bottom: 0; font-weight: 500; font-size: 16px; padding-top: 12px; }
+  .paid { color: var(--good); font-size: 14px; margin-top: 12px; }
+
+  section.band { padding: 96px 0; border-top: 1px solid var(--rule); }
+  section.band h2 { font-size: 28px; font-weight: 500; max-width: 24ch; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; list-style: none; }
+  .steps h3 { font-size: 20px; font-weight: 500; }
+  .steps p { color: var(--ink-muted); margin-top: 8px; max-width: 36ch; }
+
+  .proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 40px; }
+  .slot { background: var(--surface-sunken); border-radius: var(--r-card); padding: 24px; color: var(--ink-muted); }
+
+  .plan { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; margin-top: 40px; align-items: start; }
+  .price { font-size: 44px; font-weight: 500; line-height: 1.1; }
+  .plan p { color: var(--ink-muted); max-width: 52ch; }
+  .plan ul { margin-top: 16px; padding-left: 20px; color: var(--ink-muted); }
+
+  footer { padding: 48px 24px; max-width: 1120px; margin: 0 auto; color: var(--ink-muted); font-size: 14px; border-top: 1px solid var(--rule); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { background: oklch(40% 0.13 255); }
+    header nav a:hover { color: var(--action); }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+  @media (max-width: 760px) {
+    .hero, .plan, .proof { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: 28px; }
+    .hero { padding: 32px 0 64px; gap: 32px; }
+    section.band { padding: 64px 0; }
+    header nav a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header><strong>Flowpilot</strong><nav><a href="#how">How it works</a><a href="#price">Price</a><a href="/login">Log in</a></nav></header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Invoice the job the day you finish it.</h1>
+        <p class="lead">For electrical contractors with one to ten vans. Mark a job done on your phone and the invoice goes out with the parts and hours already on it.</p>
+        <div class="actions"><a class="btn" href="/signup">Start a 30-day trial</a><a class="quiet" href="#how">See how a job becomes an invoice</a></div>
+      </div>
+      <article class="invoice" aria-label="Example invoice">
+        <h2>Invoice 1042 · Consumer unit swap</h2>
+        <p class="meta"><span>Harlow Road, Unit 3</span><span>Done Oct 14, sent Oct 14</span></p>
+        <table>
+          <thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Labour, 2 electricians</td><td>6 h</td><td>£420.00</td></tr>
+            <tr><td>18th Ed. consumer unit, 10-way</td><td>1</td><td>£138.00</td></tr>
+            <tr><td>RCBOs, 32 A</td><td>6</td><td>£126.00</td></tr>
+            <tr><td>Certificate and testing</td><td>1</td><td>£60.00</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td></td><td>£744.00</td></tr></tfoot>
+        </table>
+        <p class="paid">Paid Oct 17 by bank transfer</p>
+      </article>
+    </section>
+
+    <section class="band" id="how">
+      <h2>From the last screw to a paid invoice, without the evening paperwork.</h2>
+      <ol class="steps">
+        <li><h3>Log the job on site</h3><p>Hours and parts go in from the van, with a photo of the board when you want one.</p></li>
+        <li><h3>Mark it done</h3><p>Flowpilot builds the invoice from your price list and sends it to the customer straight away.</p></li>
+        <li><h3>Chase nothing</h3><p>Reminders go out at 7 and 14 days. You see who has paid on one list.</p></li>
+      </ol>
+    </section>
+
+    <section class="band">
+      <h2>What contractors say after a month</h2>
+      <div class="proof">
+        <p class="slot">[quote: contractor name, company, town, one specific detail about getting paid faster, needs a real quote]</p>
+        <p class="slot">[metric: median days from job done to paid, needs real number and period]</p>
+      </div>
+    </section>
+
+    <section class="band" id="price">
+      <h2>One plan, priced per van.</h2>
+      <div class="plan">
+        <p class="price">£12 a van, per month</p>
+        <div>
+          <p>Every feature is in the one plan. Cancel from the account page; your invoices stay downloadable.</p>
+          <ul><li>Unlimited jobs and invoices</li><li>Your own price list and VAT settings</li><li>Exports for your accountant</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><p>Flowpilot Ltd, registered in England. <a href="/privacy">Privacy</a> and <a href="/terms">terms</a>.</p></footer>
+</body>
+</html>

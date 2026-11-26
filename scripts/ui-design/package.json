@@ -1,0 +1,10 @@
+{
+  "name": "ui-design-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Verify and asset scripts for the ui-design skill",
+  "dependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "playwright": "1.64.1"
+  }
+}
