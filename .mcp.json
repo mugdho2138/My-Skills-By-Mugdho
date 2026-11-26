@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "n8n-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts/n8n-master/n8n-mcp-launch.mjs"]
+    }
+  }
+}

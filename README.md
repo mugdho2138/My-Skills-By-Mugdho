@@ -2,9 +2,20 @@
 
 Claude Code skills and agents I use to build automation, websites, UI, logos and research.
 
-## Install
-Copy `.claude/` and `scripts/` into your project root (scripts use paths relative to that root).
-For `ui-design` scripts run `npm install` inside `scripts/ui-design/`.
+## Install (one command)
+```bash
+git clone https://github.com/mugdho2138/My-Skills-By-Mugdho.git
+cd My-Skills-By-Mugdho
+# Windows (PowerShell):
+.\setup.ps1 "C:\path	o\your-project"
+# macOS / Linux / Git Bash:
+./setup.sh /path/to/your-project
+```
+Leave the path out to use the cloned folder itself as the project.
+The setup copies `.claude/`, `scripts/`, `library/` (n8n templates), `.mcp.json` and `.playwright/`, creates `.env`, then installs the Node packages, Playwright Chromium, `@playwright/cli` and the Python packages (`Pillow`, `cairosvg`).
+
+**Needs:** Node 18+, Python 3.10+, Git. logo-builder also uses Microsoft Edge (headless). The deep-research write hook is PowerShell (Windows).
+Fill in `.env` (see `.env.example`) for n8n and Pexels. Skills that read an Obsidian vault (`Mugdho's 2nd Brain/`) still run without it, but skip those notes.
 
 ## Skills (`.claude/skills/`)
 | Skill | What it does |

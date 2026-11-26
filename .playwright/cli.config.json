@@ -1,0 +1,5 @@
+{
+  "browser": { "browserName": "chromium" },
+  "outputDir": "projects/playwright/output",
+  "timeouts": { "action": 5000, "navigation": 60000 }
+}
