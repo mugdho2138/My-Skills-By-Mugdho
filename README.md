@@ -7,7 +7,7 @@ Claude Code skills and agents I use to build automation, websites, UI, logos and
 git clone https://github.com/mugdho2138/My-Skills-By-Mugdho.git
 cd My-Skills-By-Mugdho
 # Windows (PowerShell):
-.setup.ps1 "C:/path/to/your-project"
+.\setup.ps1 "C:/path/to/your-project"
 # macOS / Linux / Git Bash:
 ./setup.sh /path/to/your-project
 ```
